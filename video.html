@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MR NIRAJ — Video</title>
-<meta name="description" content="MR NIRAJ video page — dekho, share karo aur channel ki aur videos explore karo.">
-<meta property="og:title" content="MR NIRAJ — Video">
+<title>Niraj — MR NIRAJ Video</title>
+<meta name="description" content="Niraj — MR NIRAJ video page: dekho, share karo aur channel ki aur videos explore karo.">
+<meta property="og:title" content="Niraj — MR NIRAJ Video">
 <meta property="og:type" content="video.other">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gurniraj-cpu.github.io/mrniraj-website/video.html">
@@ -44,16 +44,16 @@
   var app=document.getElementById('app');
   if(!v){app.innerHTML='<h1>Video nahi mili</h1><p class="sub">Yeh link galat lag raha hai. <a href="index.html">Saari videos dekho →</a></p>';return;}
   var title=v[1], dur=v[2], cat=v[3];
-  document.title=title+' | MR NIRAJ';
-  document.querySelector('meta[name="description"]').setAttribute('content', title+' — MR NIRAJ video. Watch, share aur aur videos explore karo.');
-  document.querySelector('meta[property="og:title"]').setAttribute('content', title+' | MR NIRAJ');
+  document.title=title+' | Niraj — MR NIRAJ';
+  document.querySelector('meta[name="description"]').setAttribute('content', title+' — Niraj (MR NIRAJ) video. Watch, share aur aur videos explore karo.');
+  document.querySelector('meta[property="og:title"]').setAttribute('content', title+' | Niraj — MR NIRAJ');
   var ogimg=document.createElement('meta'); ogimg.setAttribute('property','og:image');
   ogimg.setAttribute('content','https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg'); document.head.appendChild(ogimg);
-  var u=encodeURIComponent(BASE+'video.html?v='+id), t=encodeURIComponent(title+' | MR NIRAJ');
+  var u=encodeURIComponent(BASE+'video.html?v='+id), t=encodeURIComponent(title+' | Niraj — MR NIRAJ');
   var rel=V.filter(function(x){return x[3]===cat && x[0]!==id}).slice(0,8);
   var h='<div class="vframe"><iframe src="https://www.youtube.com/embed/'+id+'" title="'+title.replace(/"/g,'&quot;')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
   h+='<h1>'+title.replace(/</g,'&lt;')+'</h1>';
-  h+='<div class="vmeta">'+cat+(dur?' · '+dur:'')+' · MR NIRAJ</div>';
+  h+='<div class="vmeta">'+cat+(dur?' · '+dur:'')+' · Niraj — MR NIRAJ</div>';
   h+='<div class="vshare">';
   h+='<a target="_blank" rel="noopener" href="https://wa.me/?text='+t+'%20'+u+'">WhatsApp par share</a>';
   h+='<a target="_blank" rel="noopener" href="https://t.me/share/url?url='+u+'&text='+t+'">Telegram</a>';

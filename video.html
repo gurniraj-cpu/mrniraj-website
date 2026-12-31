@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MR NIRAJ — Video</title>
+<meta name="description" content="MR NIRAJ video page — dekho, share karo aur channel ki aur videos explore karo.">
+<meta property="og:title" content="MR NIRAJ — Video">
+<meta property="og:type" content="video.other">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gurniraj-cpu.github.io/mrniraj-website/video.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<div class="bgfx"></div>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html">MR <b>NIRAJ</b></a>
+  <nav class="navlinks">
+    <a href="index.html#videos">Videos</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="nav-sub" href="https://www.youtube.com/@MRNIRAJ.Explains?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+</div></header>
+<main class="vwrap" id="app">
+  <p class="sub">Video load ho rahi hai…</p>
+</main>
+<footer><div class="wrap frow">
+  <div>© MR NIRAJ — Hindi documentaries &amp; explainers.</div>
+  <div><a href="index.html">Saari videos dekho →</a></div>
+</div></footer>
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="data5.js"></script>
+<script>
+(function(){
+  var BASE='https://gurniraj-cpu.github.io/mrniraj-website/';
+  var V=window.V||[];
+  var q=new URLSearchParams(location.search);
+  var id=q.get('v')||'';
+  var v=null, byId={};
+  for(var i=0;i<V.length;i++){byId[V[i][0]]=V[i]; if(V[i][0]===id)v=V[i];}
+  var app=document.getElementById('app');
+  if(!v){app.innerHTML='<h1>Video nahi mili</h1><p class="sub">Yeh link galat lag raha hai. <a href="index.html">Saari videos dekho →</a></p>';return;}
+  var title=v[1], dur=v[2], cat=v[3];
+  document.title=title+' | MR NIRAJ';
+  document.querySelector('meta[name="description"]').setAttribute('content', title+' — MR NIRAJ video. Watch, share aur aur videos explore karo.');
+  document.querySelector('meta[property="og:title"]').setAttribute('content', title+' | MR NIRAJ');
+  var ogimg=document.createElement('meta'); ogimg.setAttribute('property','og:image');
+  ogimg.setAttribute('content','https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg'); document.head.appendChild(ogimg);
+  var u=encodeURIComponent(BASE+'video.html?v='+id), t=encodeURIComponent(title+' | MR NIRAJ');
+  var rel=V.filter(function(x){return x[3]===cat && x[0]!==id}).slice(0,8);
+  var h='<div class="vframe"><iframe src="https://www.youtube.com/embed/'+id+'" title="'+title.replace(/"/g,'&quot;')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+  h+='<h1>'+title.replace(/</g,'&lt;')+'</h1>';
+  h+='<div class="vmeta">'+cat+(dur?' · '+dur:'')+' · MR NIRAJ</div>';
+  h+='<div class="vshare">';
+  h+='<a target="_blank" rel="noopener" href="https://wa.me/?text='+t+'%20'+u+'">WhatsApp par share</a>';
+  h+='<a target="_blank" rel="noopener" href="https://t.me/share/url?url='+u+'&text='+t+'">Telegram</a>';
+  h+='<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url='+u+'&text='+t+'">X par share</a>';
+  h+='<button id="cp">Link copy karo</button>';
+  h+='<a href="https://youtu.be/'+id+'" target="_blank" rel="noopener">YouTube par dekho</a>';
+  h+='<a href="https://www.youtube.com/@MRNIRAJ.Explains?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>';
+  h+='</div>';
+  h+='<p class="sub">Pura video YouTube par — yahan play karo ya share karo. Aur videos neeche.</p>';
+  if(rel.length){
+    h+='<div class="rel"><h2>Aur videos — '+cat+'</h2><div class="pop">';
+    rel.forEach(function(x){ h+='<a href="video.html?v='+x[0]+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+x[0]+'/hqdefault.jpg" alt=""><h3>'+x[1].replace(/</g,'&lt;')+'</h3></a>'; });
+    h+='</div></div>';
+  }
+  app.innerHTML=h;
+  var cp=document.getElementById('cp');
+  cp.addEventListener('click',function(){ navigator.clipboard&&navigator.clipboard.writeText(BASE+'video.html?v='+id); cp.textContent='Copied!'; setTimeout(function(){cp.textContent='Link copy karo'},1500); });
+})();
+</script>
+</body>
+</html>

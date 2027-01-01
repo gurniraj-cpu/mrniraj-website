@@ -50,7 +50,7 @@
   document.querySelector('meta[property="og:title"]').setAttribute('content', title+' | Niraj — MR NIRAJ');
   var ogimg=document.createElement('meta'); ogimg.setAttribute('property','og:image');
   ogimg.setAttribute('content','https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg?v=2'); document.head.appendChild(ogimg);
-  var u=encodeURIComponent(BASE+'video.html?v='+id), t=encodeURIComponent(title+' | Niraj — MR NIRAJ');
+  var vo={"@context":"https://schema.org","@type":"VideoObject","name":title,"description":title+" — Niraj (MR NIRAJ) video","thumbnailUrl":["https://i.ytimg.com/vi/"+id+"/maxresdefault.jpg"],"embedUrl":"https://www.youtube.com/embed/"+id,"contentUrl":"https://youtu.be/"+id,"publisher":{"@type":"Person","name":"Niraj","url":BASE}}; var vs=document.createElement('script'); vs.type='application/ld+json'; vs.textContent=JSON.stringify(vo); document.head.appendChild(vs); var u=encodeURIComponent(BASE+'video.html?v='+id), t=encodeURIComponent(title+' | Niraj — MR NIRAJ');
   var rel=V.filter(function(x){return x[3]===cat && x[0]!==id}).slice(0,8);
   var h='<div class="vframe"><iframe src="https://www.youtube.com/embed/'+id+'" title="'+title.replace(/"/g,'&quot;')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
   h+='<h1>'+title.replace(/</g,'&lt;')+'</h1>';

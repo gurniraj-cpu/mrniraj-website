@@ -1,0 +1,54 @@
+/* ===== MR NIRAJ — next-level sections ===== */
+.nx{position:relative;padding:64px 0}
+.nx-h{font-size:clamp(26px,4vw,42px);font-weight:900;letter-spacing:-.5px;margin:0 0 8px;line-height:1.15}
+.nx-h em{font-style:normal;background:linear-gradient(90deg,#f5c542,#ff7a2f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-rev{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.nx-rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.nx-rev{opacity:1;transform:none;transition:none}}
+
+/* stats band */
+.nx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:26px}
+.nx-stat{position:relative;background:linear-gradient(160deg,rgba(224,27,36,.16),rgba(11,20,34,.94) 55%);border:1px solid var(--line);border-radius:20px;padding:24px 22px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.nx-stat:hover{transform:translateY(-6px);border-color:rgba(245,197,66,.55);box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 0 1px rgba(245,197,66,.22)}
+.nx-stat i{position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(224,27,36,.4),transparent 70%);filter:blur(4px);pointer-events:none}
+.nx-num{font-size:clamp(30px,4.4vw,44px);font-weight:900;line-height:1;background:linear-gradient(90deg,#f5c542,#ff7a2f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-lbl{color:var(--mut);font-size:14px;margin-top:8px;letter-spacing:.3px}
+
+/* topic cards */
+.nx-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:26px}
+.nx-topic{position:relative;display:block;text-decoration:none;border-radius:22px;padding:26px 24px;background:var(--card);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.nx-topic:after{content:"";position:absolute;inset:0;background:radial-gradient(420px 190px at 100% 0%,var(--c1,rgba(224,27,36,.35)),transparent 70%);pointer-events:none}
+.nx-topic:hover{transform:translateY(-8px) scale(1.01);border-color:rgba(245,197,66,.5);box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.nx-topic h3{position:relative;font-size:22px;margin:0 0 6px;font-weight:900}
+.nx-topic p{position:relative;color:var(--mut);font-size:14px;margin:0}
+.nx-count{position:relative;display:inline-block;margin-top:16px;font-weight:900;font-size:13px;color:var(--gold);border:1px solid rgba(245,197,66,.35);border-radius:999px;padding:5px 12px}
+.nx-arrow{position:absolute;right:22px;bottom:20px;font-size:20px;color:var(--gold);transition:transform .25s}
+.nx-topic:hover .nx-arrow{transform:translateX(5px)}
+
+/* process steps */
+.nx-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px;counter-reset:st}
+.nx-step{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:30px 22px 22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.nx-step:before{counter-increment:st;content:"0" counter(st);position:absolute;top:-16px;left:22px;font-size:34px;font-weight:900;line-height:1;background:linear-gradient(90deg,#f5c542,#e01b24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-step h3{font-size:18px;margin:14px 0 8px}
+.nx-step p{color:var(--mut);font-size:14px;margin:0}
+.nx-step:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 18px 36px rgba(0,0,0,.5)}
+@media(max-width:900px){.nx-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.nx-steps{grid-template-columns:1fr}}
+
+/* faq */
+.nx-faq{display:grid;gap:12px;margin-top:24px;max-width:900px}
+.nx-faq details{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:0 20px;transition:border-color .2s,box-shadow .2s}
+.nx-faq details[open]{border-color:rgba(245,197,66,.5);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.nx-faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16px;display:flex;gap:12px;align-items:center}
+.nx-faq summary::-webkit-details-marker{display:none}
+.nx-faq summary:before{content:"+";color:var(--gold);font-weight:900;font-size:20px;width:20px;text-align:center}
+.nx-faq details[open] summary:before{content:"\2212"}
+.nx-faq p{color:var(--mut);margin:0 0 18px;font-size:15px}
+
+/* cta banner */
+.nx-cta{position:relative;overflow:hidden;border-radius:28px;padding:46px 34px;text-align:center;background:linear-gradient(135deg,rgba(224,27,36,.32),rgba(11,20,34,.96) 60%);border:1px solid rgba(245,197,66,.35)}
+.nx-cta:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 50% 0%,rgba(245,197,66,.28),transparent 70%);pointer-events:none}
+.nx-cta h2{position:relative;font-size:clamp(26px,4vw,40px);margin:0 0 10px}
+.nx-cta h2 em{font-style:normal;background:linear-gradient(90deg,#f5c542,#ff7a2f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-cta p{position:relative;color:var(--mut);max-width:620px;margin:0 auto 22px}
+.nx-cta .btns{position:relative;justify-content:center}

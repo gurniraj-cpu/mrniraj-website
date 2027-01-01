@@ -28,6 +28,7 @@
   <div>© MR NIRAJ — Hindi documentaries &amp; explainers.</div>
   <div><a href="index.html">Saari videos dekho →</a></div>
 </div></footer>
+<script src="data0.js"></script>
 <script src="data1.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
@@ -48,7 +49,7 @@
   document.querySelector('meta[name="description"]').setAttribute('content', title+' — Niraj (MR NIRAJ) video. Watch, share aur aur videos explore karo.');
   document.querySelector('meta[property="og:title"]').setAttribute('content', title+' | Niraj — MR NIRAJ');
   var ogimg=document.createElement('meta'); ogimg.setAttribute('property','og:image');
-  ogimg.setAttribute('content','https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg'); document.head.appendChild(ogimg);
+  ogimg.setAttribute('content','https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg?v=2'); document.head.appendChild(ogimg);
   var u=encodeURIComponent(BASE+'video.html?v='+id), t=encodeURIComponent(title+' | Niraj — MR NIRAJ');
   var rel=V.filter(function(x){return x[3]===cat && x[0]!==id}).slice(0,8);
   var h='<div class="vframe"><iframe src="https://www.youtube.com/embed/'+id+'" title="'+title.replace(/"/g,'&quot;')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
@@ -65,7 +66,7 @@
   h+='<p class="sub">Pura video YouTube par — yahan play karo ya share karo. Aur videos neeche.</p>';
   if(rel.length){
     h+='<div class="rel"><h2>Aur videos — '+cat+'</h2><div class="pop">';
-    rel.forEach(function(x){ h+='<a href="video.html?v='+x[0]+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+x[0]+'/hqdefault.jpg" alt=""><h3>'+x[1].replace(/</g,'&lt;')+'</h3></a>'; });
+    rel.forEach(function(x){ h+='<a href="video.html?v='+x[0]+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+x[0]+'/hqdefault.jpg?v=2" alt=""><h3>'+x[1].replace(/</g,'&lt;')+'</h3></a>'; });
     h+='</div></div>';
   }
   app.innerHTML=h;

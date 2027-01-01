@@ -1,0 +1,1 @@
+window.V=(window.V||[]).concat([["zMhqLzzRgbI", "Air India 1985 Bombing: The Punjab Connection and the Untold Investigation", "14:50", "Punjab"], ["C5k-BpzUph4", "Beant Singh Assassination: The Case That Changed Punjab's Politics", "15:13", "Punjab"], ["5rusZO5mAtk", "AI Is Replacing Jobs in India: Who Is Really at Risk?", "12:46", "Explainer"]]);

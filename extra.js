@@ -7,9 +7,9 @@
   function shareRow(id,title){
     var u=enc(vurl(id)), t=enc(title+' | MR NIRAJ');
     return '<div class="sh">'+
-      '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+t+'%20'+u+'">WhatsApp</a>'+
-      '<a class="tg" target="_blank" rel="noopener" href="https://t.me/share/url?url='+u+'&text='+t+'">Telegram</a>'+
-      '<a class="tw" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url='+u+'&text='+t+'">X</a>'+
+      '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+t+'%20'+u+'">WhatsApp</a>'+'<a class="vm" target="_blank" rel="noopener" href="https://vidmate.com/">Vidmate</a>'+
+      '<a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/mr.niraj.explains/">Instagram</a>'+
+      '<a class="sn" target="_blank" rel="noopener" href="https://www.snapchat.com/add/mr.niraj.explains">Snapchat</a>'+
       '<button data-cp="'+vurl(id)+'">Copy</button></div>';
   }
   var grid=document.getElementById('grid');

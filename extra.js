@@ -69,3 +69,38 @@
     draw();
   }
 })();
+
+/* Counts sync from window.V */
+(function(){
+  var V=window.V||[]; if(!V.length) return;
+  var total=V.length, shorts=0, byc={};
+  for(var i=0;i<V.length;i++){var k=V[i][3]||'Other'; byc[k]=(byc[k]||0)+1; if(k==='Shorts') shorts++;}
+  var long=total-shorts;
+  var st=document.querySelectorAll('.stats .stat b');
+  if(st[0]) st[0].textContent=total;
+  var nst=document.querySelectorAll('.nx-stat');
+  for(var j=0;j<nst.length;j++){
+    var el=nst[j], lbl=el.querySelector('.nx-lbl'), num=el.querySelector('.nx-num');
+    if(!lbl||!num) continue; var t=lbl.textContent||'';
+    if(/Total videos/i.test(t)) num.textContent=total;
+    else if(/Long documentaries/i.test(t)) num.textContent=long;
+    else if(/Shorts/i.test(t)) num.textContent=shorts;
+  }
+  var chips=document.querySelectorAll('.chip');
+  for(var a=0;a<chips.length;a++){
+    var c=chips[a].getAttribute('data-c'); var b=chips[a].querySelector('b');
+    if(c&&c!=='all'&&b&&byc[c]!=null) b.textContent=byc[c];
+  }
+  var tp=document.querySelectorAll('.nx-topic');
+  for(var q=0;q<tp.length;q++){
+    var cc=tp[q].getAttribute('data-c'); var cnt=tp[q].querySelector('.nx-count');
+    if(cc&&cnt&&byc[cc]!=null) cnt.textContent=byc[cc]+' videos';
+  }
+  (function walk(n){
+    for(var i=0;i<n.childNodes.length;i++){
+      var ch=n.childNodes[i];
+      if(ch.nodeType===3){ if(ch.nodeValue.indexOf('414')>-1) ch.nodeValue=ch.nodeValue.replace(/414/g,total); }
+      else if(ch.nodeName!=='SCRIPT'&&ch.nodeName!=='STYLE') walk(ch);
+    }
+  })(document.body);
+})();
